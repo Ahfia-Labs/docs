@@ -1,0 +1,54 @@
+---
+title: "Connect your Close account to AHFIA"
+sidebarTitle: "Connect Close"
+description: "Connect Close to AHFIA by signing in with Close or pasting an API key, link each member to their Close user, and reconnect when Close refuses access."
+keywords: ["close", "api key", "oauth", "sign in with close", "reconnect"]
+---
+
+AHFIA reads your agency's numbers from Close, so connecting Close is the first thing you do after choosing a plan. An owner or admin connects it once for the whole agency, either by signing in with Close or by pasting a Close API key. AHFIA stores the connection encrypted and uses it only for your agency.
+
+## Connect the agency
+
+Go to **Settings > Integrations > Close**.
+
+<Tabs>
+  <Tab title="Sign in with Close">
+    1. Select **Sign in with Close**.
+    2. On Close's consent screen, pick your Close organization and approve.
+
+    AHFIA keeps the tokens Close returns, encrypted, and uses them instead of an API key.
+
+    <Note>
+      Sign in with Close isn't open to every agency yet. If you don't see the button, use an API key.
+    </Note>
+  </Tab>
+  <Tab title="API key">
+    1. In Close, create an API key in your settings.
+    2. In AHFIA, select **Use an API key instead** and paste the key.
+
+    AHFIA checks the key with a test read before saving it.
+  </Tab>
+</Tabs>
+
+After you connect, AHFIA copies your Close history in the background. While it copies, the [assistant](/guides/ai-assistant) tells you how far along it is. After that, your dashboard reads a fresh copy of Close every 5 minutes.
+
+### Switch from an API key to Sign in with Close
+
+If your agency already uses an API key, **Settings > Integrations > Close** shows **Switch to Sign in with Close**. Switching replaces the key with Close tokens and keeps your synced data and setup.
+
+## Link members to their Close user
+
+Each closer and setter needs to be linked to their own Close user so their numbers show up. A member whose numbers aren't linked sees **Sign in with Close** on their Overview. When they sign in, AHFIA checks that they used your agency's Close organization, saves which Close user they are, and then revokes their tokens straight away. Nothing with access to Close is stored for individual members.
+
+## When Close refuses the connection
+
+If Close turns down the saved key or tokens, for example because the app was removed in Close or the person who connected it lost access, syncing stops and **Settings > Integrations > Close** shows **Reconnect Close**. Sign in again or paste a new key. Connecting again clears the problem and syncing resumes.
+
+## Disconnect
+
+Disconnecting Close deletes the saved tokens and asks Close to revoke them.
+
+## Next steps
+
+- [Connect your tools](/guides/connect-tools) so bookings and payments reach Close on their own.
+- [The AHFIA structure in Close](/guides/close-structure) explains what the setup wizard adds to your account.

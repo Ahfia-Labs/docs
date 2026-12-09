@@ -1,0 +1,66 @@
+---
+title: "Connect your scheduler, Whop and Fathom"
+sidebarTitle: "Connect your tools"
+description: "Connect OnceHub, Calendly or iClosed, Whop and Fathom to AHFIA so bookings, payments, refunds and recordings are written to Close without anyone logging them."
+keywords: ["oncehub", "calendly", "iclosed", "whop", "fathom", "webhooks", "integrations"]
+---
+
+AHFIA turns what happens in your other tools into entries in Close: a booked call in your scheduler, a payment or refund in Whop, a recording in Fathom. Reps take calls, and the system records them. Connect only the tools your offer uses: one scheduler, Whop for payments and Fathom for recordings.
+
+An owner or admin connects tools in **Settings > Integrations**. Each key is stored encrypted, kept read-only wherever the tool allows, and checked with a test read before it's saved.
+
+## What each tool needs
+
+| Tool | Connect with | Instant updates |
+| :-- | :-- | :-- |
+| OnceHub | API key | Yes. AHFIA creates its own signed webhook in your OnceHub account when you connect. |
+| Calendly | Personal access token | Booking created and canceled. |
+| iClosed | API key, from Settings > Developer in iClosed | Webhooks are in beta on iClosed's Business and Enterprise plans, enabled by iClosed support and set up by a Super Admin. You paste AHFIA's webhook address into iClosed's settings. |
+| Whop | Account API key and your account id (`biz_...`) | Yes. AHFIA registers a signed webhook for payments, refunds and disputes. |
+| Fathom | API key, one per closer | Each closer connects their own key. |
+
+Where a tool can't send updates, or one is missed, AHFIA checks the tool every 5 minutes instead. Seeing the same event twice, from a webhook and a check, writes it to Close once.
+
+### Whop permissions
+
+Give the Whop key these permissions: `payment:basic:read`, `member:email:read`, `payment:dispute:read`, product and plan read, and `developer:manage_webhook`. It needs no refund, payout or balance permissions.
+
+To let closers make [payment links](#payment-links), also add `checkout_configuration:create`, `plan:create`, `access_pass:create`, `access_pass:update` and `checkout_configuration:basic:read`. These are optional: without them everything else works, and the payment link button says what to add.
+
+### Fathom keys
+
+A Fathom key only reaches the calls its owner recorded or was shared, so each closer connects their own in **Settings > Connected accounts**. Every closer needs Fathom for their calls to be covered. A setter's key sees nothing, and a closer who leaves takes their key with them.
+
+## Match hosts to Close users
+
+AHFIA matches each scheduler host to a Close user by email. Give every closer the same email in your scheduler and in Close. Anyone who doesn't match is listed for you to fix.
+
+## What gets written to Close
+
+| When this happens | From | AHFIA writes |
+| :-- | :-- | :-- |
+| A call is booked | Scheduler | The lead (matched or created), a Sales Call Booked entry, and the opportunity owned by the host |
+| A call is canceled, rescheduled or missed | Scheduler | A Sales Call Missed entry with the reason |
+| A call outcome is added | iClosed | A Sales Call Completed entry, or Missed for a no-show |
+| A recording is ready | Fathom | The recording link on the call's Sales Call Completed entry |
+| A payment lands, including each installment | Whop | A Payment Received entry, and the opportunity set to Won with the deal value, credited to the opportunity owner |
+| A low-ticket product is bought | Whop | A Product Purchase entry and a won opportunity in the products pipeline |
+| A refund goes out | Whop | A negative Payment Received entry against the original payment, so cash collected and the closer's credit are net |
+
+For the forms and pipelines these entries go into, see [The AHFIA structure in Close](/guides/close-structure).
+
+### How a buyer is matched to a lead
+
+AHFIA looks for the lead by email, then phone. For payments, it also tries the buyer's full name when exactly one lead with that name booked in the last 30 days. With no match, it creates the lead and flags it **Created by AHFIA, needs a closer**, so nothing is dropped.
+
+### Who gets credit for a payment
+
+A payment is credited to the opportunity owner. If there isn't one, AHFIA uses the owner of the lead's sales deal, then the owner of any other deal on the lead, then the closer on the lead's earlier payments. If none of those exist, it credits the **default closer** you set under **Settings > General**, or else the agency's owner, and flags the lead. When someone assigns the real closer, AHFIA moves those payments to them at the next check.
+
+## Payment links
+
+In **Settings > Payment links**, you can make a Whop checkout link at the amount you agreed, for example $1,000 instead of the usual price. Whoever you choose is credited with the sale. This needs the optional Whop permissions above.
+
+## When a tool refuses a key
+
+If a tool rejects a saved key, AHFIA stops using it instead of retrying, and the tool shows that it needs a new key. Connecting a new key clears the problem.

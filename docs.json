@@ -11,27 +11,33 @@
   "navigation": {
     "pages": [
       {
-        "group": "Getting Started",
+        "group": "Get started",
         "pages": [
           "index",
           "quickstart"
         ]
+      },
+      {
+        "group": "Setup",
+        "pages": [
+          "guides/connect-close",
+          "guides/connect-tools",
+          "guides/close-structure"
+        ]
+      },
+      {
+        "group": "Features",
+        "pages": [
+          "guides/ai-assistant"
+        ]
+      },
+      {
+        "group": "Account",
+        "pages": [
+          "guides/billing"
+        ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
