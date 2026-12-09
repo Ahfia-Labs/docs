@@ -21,16 +21,21 @@
         "group": "Setup",
         "pages": [
           "guides/connect-close",
-          "guides/connect-tools"
+          "guides/connect-tools",
+          "guides/close-structure"
         ]
       },
       {
         "group": "Features",
-        "pages": []
+        "pages": [
+          "guides/ai-assistant"
+        ]
       },
       {
         "group": "Account",
-        "pages": []
+        "pages": [
+          "guides/billing"
+        ]
       }
     ]
   },

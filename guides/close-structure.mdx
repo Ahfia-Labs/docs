@@ -1,0 +1,80 @@
+---
+title: "The AHFIA structure in your Close account"
+sidebarTitle: "Structure in Close"
+description: "The pipelines, lead statuses and activity forms AHFIA adds to Close, what each marker means, and which tool fills in each step of a prospect's journey."
+keywords: ["close", "pipelines", "activity forms", "custom activities", "lead statuses"]
+---
+
+Every agency on AHFIA uses the same structure in Close, so AHFIA can read it without custom work. The setup wizard's **AHFIA setup** step adds it to your account. It only adds what's missing, so it's safe on a live account, and AHFIA never edits your other Close data.
+
+The goal is that every step is written to Close by a tool (your webinar platform, scheduler, payment processor or Close AI), never by a rep remembering to log it.
+
+## Markers
+
+| Marker | Where | Means |
+| :-- | :-- | :-- |
+| `AHFIA 01 ·` prefix | Activity forms, pipelines | Part of the AHFIA setup. The number is the form's step in the journey, so forms list in order. |
+| ⚡ | End of a form or status name | Written automatically by a tool. Reps never fill it in. |
+| ✋ | End of a form or status name | Filled in by a person. |
+| `[OLD]` prefix | Statuses, forms | Retired. Kept for history, never written to. |
+
+Each form and field also carries a Close description saying what writes it, which reps see when they open the form.
+
+## Pipelines
+
+**`AHFIA · Sales`** holds one opportunity per prospect:
+
+| Status | Type | Set automatically when |
+| :-- | :-- | :-- |
+| Qualified ⚡ | Active | The application passes qualification |
+| Setting Call Completed ⚡ | Active | Close AI logs the setting call |
+| Sales Call Booked ⚡ | Active | The scheduler books the call |
+| Sales Call Missed ⚡ | Active | The scheduler reports a no-show, cancel or reschedule |
+| Sales Call Completed ⚡ | Active | Close AI logs the sales call |
+| Follow-Up Completed ⚡ | Active | Close AI logs the follow-up |
+| Won ⚡ | Won | The payment processor reports the payment |
+| Lost ⚡ | Lost | Close AI logs a lost outcome |
+
+**`AHFIA · Products`** has one won status per low-ticket product.
+
+## Lead statuses
+
+Lead statuses show where a person stands overall. A tool sets all of them except Do Not Contact.
+
+| Status | Set automatically when |
+| :-- | :-- |
+| Registered 🎟️ | Webinar signup |
+| Applied 📋 | Application submitted |
+| Qualified ✅ | Application passes qualification |
+| Not Qualified 🚫 | Application fails qualification |
+| Call Booked 📅 | The scheduler books a call |
+| In Follow-Up 🔁 | Call held, no deal yet |
+| Closed 💰 | The first payment lands |
+| Lost ❌ | Deal marked Lost |
+| Do Not Contact 🔕 | Set by hand |
+
+## Activity forms
+
+| Form | Written by | AHFIA uses it for |
+| :-- | :-- | :-- |
+| `AHFIA 01 · Lead Activity ⚡` | Webinar platform, application form | |
+| `AHFIA 02 · Product Purchase ⚡` | Payment processor | Product cash |
+| `AHFIA 03 · Setting Call Completed ⚡` | Close AI, after the setter's call | Setter credit |
+| `AHFIA 04 · Sales Call Booked ⚡` | Scheduler | Bookings against the daily target |
+| `AHFIA 05 · Sales Call Missed ⚡` | Scheduler | |
+| `AHFIA 06 · Sales Call Completed ⚡` | Close AI, after the call | |
+| `AHFIA 07 · Follow-Up Call Completed ⚡` | Close AI, after the call | |
+| `AHFIA 08 · Payment Received ⚡` | Payment processor | Cash collected, closer credit, deal size |
+| `AHFIA 09 · Deal Lost ⚡` | Close AI | |
+
+## Rules that keep your numbers right
+
+- **Every form that credits someone has a Lead Owner field.** Without it, cash and bookings show as unassigned.
+- **Each payment is its own Payment Received entry,** including each installment of a plan. A refund is an entry with a negative Amount Paid. Total Contract Value is the deal size, and Amount Paid is what was collected.
+- **The setter's outcome includes a Call Booked choice,** so AHFIA can tell which setting calls produced a booking.
+- **Sales calls are Close meetings** that come from each closer's connected calendar, so each closer connects their calendar in Close. That's how the dashboard shows who is on a call now and who's up next.
+- **Retired statuses get an `[OLD]` prefix** instead of being deleted, so history stays intact.
+
+## Using your own names
+
+Your offer can keep its own products, payment methods, objection lists and form names, as long as it has the same shape: a booked form with an owner and a call date, a won status, and a money field with an owner. The setup wizard maps your names to AHFIA's.
