@@ -1,13 +1,16 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "theme": "palm",
+  "name": "AHFIA",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
     "dark": "#15803D"
   },
-  "favicon": "/favicon.svg",
+  "favicon": {
+    "light": "/images/icon-192.png",
+    "dark": "/images/icon-192.png"
+  },
   "navigation": {
     "pages": [
       {
@@ -40,8 +43,9 @@
     ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/images/badge-96.png",
+    "dark": "/images/badge-96.png",
+    "href": "https://ahfia.com/docs"
   },
   "navbar": {
     "links": [
@@ -74,5 +78,6 @@
       "github": "https://github.com/mintlify",
       "linkedin": "https://linkedin.com/company/mintlify"
     }
-  }
+  },
+  "description": "AHFIA is a sales team workspace platform that connects with tools like Close, Whop, Calendly, OnceHub, iClosed, Fathom, and AI providers to track metrics, display dashboards, and log sales activities"
 }
