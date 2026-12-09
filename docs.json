@@ -74,10 +74,12 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
+      "x": "https://x.com/AHFIA",
       "linkedin": "https://linkedin.com/company/mintlify"
     }
   },
-  "description": "AHFIA is a sales team workspace platform that connects with tools like Close, Whop, Calendly, OnceHub, iClosed, Fathom, and AI providers to track metrics, display dashboards, and log sales activities"
+  "description": "AHFIA is a sales team workspace platform that connects with tools like Close, Whop, Calendly, OnceHub, iClosed, Fathom, and AI providers to track metrics, display dashboards, and log sales activities",
+  "metadata": {
+    "timestamp": true
+  }
 }
