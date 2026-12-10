@@ -1,0 +1,63 @@
+---
+title: "Connect Claude to AHFIA"
+sidebarTitle: "Connect Claude"
+description: "Connect Claude to AHFIA with OAuth and ask questions about your agency's sales activity."
+keywords: ["Claude", "MCP", "OAuth", "connector", "scorecard"]
+---
+
+Connect Claude to AHFIA to ask questions about your agency's sales activity in plain language. The connection is read-only: Claude can retrieve the data listed below, but it cannot change AHFIA or Close.
+
+## Connect Claude
+
+An agency owner can add the connector. In Claude, open **Settings > Connectors > Add custom connector**.
+
+1. Enter `https://app.ahfia.com/api/mcp` as the connector URL.
+2. Leave advanced settings empty.
+3. Select **Connect**.
+4. Sign in to AHFIA.
+5. Choose the agency to connect.
+6. Review the access request and select **Approve**.
+
+The connector is now available in Claude. Each person who uses it signs in with their own AHFIA account. Members see only their own rows; owners and admins can see agency-level results according to their role.
+
+## What Claude can read
+
+AHFIA exposes these ten read-only tools:
+
+- `get_scorecard`: cash, deals, calls, bookings, show-up rate and close rate by rep for a date range.
+- `get_cash_collected`: net cash after refunds, grouped by day, rep or revenue stream for a date range.
+- `get_pace`: this month's cash against target and last month's total.
+- `get_calls`: bookings and call activity for a date range.
+- `get_lead_journey`: a lead's recorded path, including forms, booking, outcome and payment when present.
+- `find_leads`: search leads by name, email or phone.
+- `get_eod_status`: who submitted an end-of-day report, who is late, and submitted summaries.
+- `get_live_feed`: recent payments, calls and bookings.
+- `get_team`: agency members, roles and linked Close user IDs.
+- `get_setup_health`: connected services, sync times, errors and suggested next steps.
+
+Claude can summarize and compare the results it receives. It cannot create, update, or delete records, send messages, or take actions in AHFIA. Results reflect the data AHFIA has and may include a sync delay. Date ranges use your agency's time zone. Some historical call outcome rates may be unavailable when those outcomes are incomplete.
+
+## Questions to try
+
+Use dates that fit your reporting period. For a date range, include the first and last day.
+
+1. “Show me our scorecard from 2026-12-01 through 2026-12-07, by rep.”
+2. “How much net cash did we collect each day from 2026-12-01 through 2026-12-07?”
+3. “Who was our top closer by cash collected last week?”
+4. “How is this month's cash pace tracking against our target?”
+5. “Who has submitted an end-of-day report today, and who is late?”
+6. “Find the lead named [lead name].”
+7. “Show me the journey for lead ID [lead_id].”
+8. “What calls were booked, held, or missed from 2026-12-01 through 2026-12-07?”
+9. “What payments and bookings came in most recently?”
+10. “Are our integrations healthy, and is there anything we need to fix?”
+
+Claude may ask for a lead ID after a search. Use the ID returned by AHFIA; the lead journey tool requires it.
+
+## Disconnect
+
+In Claude, open **Settings > Connected apps**, find AHFIA, and disconnect or remove it. You can also revoke the connection from AHFIA's connected-app settings. Once revoked, Claude can no longer use that authorization.
+
+## ChatGPT and other MCP clients
+
+AHFIA uses the Model Context Protocol (MCP), an open format supported by some AI clients. Other clients may be able to connect using `https://app.ahfia.com/api/mcp` if they support remote MCP servers and OAuth sign-in. Their setup steps and OAuth support differ, so follow the client's instructions. We have verified the Claude flow; check back for client-specific instructions as they are confirmed.
