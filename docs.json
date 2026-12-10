@@ -24,6 +24,7 @@
         "group": "Setup",
         "pages": [
           "guides/connect-close",
+          "guides/connect-claude",
           "guides/connect-tools",
           "guides/close-structure"
         ]
