@@ -1,0 +1,108 @@
+---
+title: "Connect an AI agent to AHFIA with MCP or the API"
+sidebarTitle: "AI agents and API"
+description: "Let Claude, ChatGPT or your own scripts read your agency's AHFIA numbers through the MCP server or the REST API, with a sign-in or an API key."
+keywords:
+  - "mcp"
+  - "api key"
+  - "api"
+  - "ai agent"
+  - "claude"
+  - "oauth"
+  - "connected apps"
+---
+
+AHFIA has an MCP server and a REST API, so an AI agent or a script can read your agency's cash, calls, reps and leads without opening the dashboard. Both are read-only: nothing an agent does through them changes your data in AHFIA or Close.
+
+There are two ways to connect:
+
+| | Sign in | API key |
+| :-- | :-- | :-- |
+| Who sets it up | Anyone in the agency | An owner or admin |
+| What it sees | What that person sees in AHFIA. A member sees their own rows. | The whole agency |
+| Works with | MCP clients that support sign-in | MCP and the REST API |
+| Turn it off | **Settings > Connected apps** | **Settings > API keys** |
+
+Use sign-in when a person connects their own assistant. Use an API key for a shared agent or a script.
+
+## Connect with a sign-in
+
+Add this server address to your MCP client:
+
+```text
+https://app.ahfia.com/api/mcp
+```
+
+The client opens AHFIA in your browser. Sign in, choose the agency, and select **Allow read access**. To stop a client, remove it in **Settings > Connected apps**. Someone removed from the agency loses access straight away.
+
+## Connect with an API key
+
+<Steps>
+  <Step title="Create a key">
+    An owner or admin goes to **Settings > API keys**, selects **Create key** and names it after what will use it. Copy the key (it starts with `ahf_`). It isn't shown again.
+  </Step>
+  <Step title="Give it to your agent">
+    Send it in an `Authorization: Bearer` header. For example, in Claude Code:
+
+    ```bash
+    claude mcp add --transport http ahfia https://app.ahfia.com/api/mcp \
+      --header "Authorization: Bearer ahf_your_key"
+    ```
+  </Step>
+</Steps>
+
+Treat a key like a password: anyone who has it can read your agency's numbers. A key stops working when:
+
+- An owner or admin revokes it in **Settings > API keys**.
+- The person who created it is removed from the agency or made a member. Their keys are revoked.
+- The agency's plan isn't active. Requests are refused until an owner or admin renews it in **Settings > Billing**.
+
+## What an agent can ask
+
+| Tool | What it returns |
+| :-- | :-- |
+| `get_scorecard` | Cash, deals, calls, bookings, show-up rate and close rate per rep for a date range |
+| `get_cash_collected` | Net cash collected after refunds, by day, rep or revenue stream |
+| `get_pace` | This month's cash against target and last month's total |
+| `get_calls` | Booked, held, no-show and canceled sales calls for a date range |
+| `get_live_feed` | The latest payments, calls and bookings |
+| `get_eod_status` | Each rep's EOD status for a day |
+| `get_team` | Team members, roles and linked Close users |
+| `find_leads` | Close leads that match a name, email or phone |
+| `get_lead_journey` | One lead's path from registration to payment |
+| `get_setup_health` | Connected services, last sync times and sync problems |
+
+Dates use your agency's time zone. Until Close is connected, tools that need it say so instead of returning numbers.
+
+Each key or sign-in can make 120 tool calls a minute. Past that, AHFIA answers `429` with a `Retry-After` header in seconds.
+
+## Use the REST API
+
+The REST API is at `https://app.ahfia.com/api/v1` and takes the same API key. The [OpenAPI document](https://app.ahfia.com/api/v1/openapi.json) lists every endpoint.
+
+```bash
+curl https://app.ahfia.com/api/v1/organization \
+  -H "Authorization: Bearer ahf_your_key"
+```
+
+Every response has the same shape and an `x-request-id` header:
+
+```json
+{ "ok": true, "data": { "name": "Your Agency", "timezone": "America/Los_Angeles" }, "requestId": "…" }
+```
+
+```json
+{ "ok": false, "error": { "code": "unauthorized", "message": "Invalid or revoked API key" }, "requestId": "…" }
+```
+
+| Code | Status | Meaning |
+| :-- | :-- | :-- |
+| `invalid_request` | 400 | A parameter is wrong. `error.issues` names it. |
+| `unauthorized` | 401 | The key is missing, wrong or revoked. |
+| `forbidden` | 403 | The key can't do this, or the plan isn't active. Keys can't change settings or the team. |
+| `not_found` | 404 | No such endpoint or record. |
+| `not_connected` | 409 | Close isn't connected yet, or its connection stopped working. |
+| `rate_limited` | 429 | Too many requests. Wait and try again. |
+| `upstream_unavailable` | 502 | Close didn't answer. Try again shortly. |
+
+Include the `requestId` when you contact support about a failed request.
