@@ -31,7 +31,8 @@
       {
         "group": "Features",
         "pages": [
-          "guides/ai-assistant"
+          "guides/ai-assistant",
+          "guides/connect-ai-agent"
         ]
       },
       {
